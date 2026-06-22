@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9-րդ Ա դասարան — Ավարտական երեկո</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Դպրոցական/Ավարտական նոր գունային գամմա */
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            --white: #ffffff;
+            --white-soft: #fcfdfe;
+            --border: #dbe1ec;
+            --primary: #1e3a8a; /* Մուգ կապույտ (դպրոցական հանդիսավոր) */
+            --primary-light: #eff6ff;
+            --accent: #d97706;  /* Ոսկեգույն/Սաթե (ավարտական փայլ) */
+            --black: #0f172a;
+            --text: #334155;
+            --text-muted: #64748b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Noto Sans Armenian', 'Segoe UI', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(16px, 4vw, 40px);
+        }
+
+        /* ——— Միակ բաներ ——— */
+        .banner {
+            width: 100%;
+            max-width: 720px;
+            border-radius: clamp(16px, 3vw, 24px) clamp(16px, 3vw, 24px) 0 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 12px 40px rgba(30, 58, 138, 0.08);
+            border: 1px solid var(--border);
+            border-bottom: none;
+            animation: rise 0.9s ease-out;
+        }
+
+        .banner__inner {
+            background: linear-gradient(180deg, var(--primary) 0%, #152a66 100%);
+            padding: clamp(32px, 6vw, 52px) clamp(24px, 5vw, 40px);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Ավելացվել է դպրոցական թեմատիկայի կրծքանշան */
+        .banner__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: clamp(12px, 2.5vw, 14px);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: #fef08a; /* Բաց ոսկեգույն */
+            margin-bottom: clamp(12px, 2.5vw, 16px);
+        }
+
+        .banner__title {
+            margin: 0 0 12px;
+            font-size: clamp(28px, 6vw, 42px);
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.02em;
+        }
+
+        .banner__title span {
+            color: #ffffff; /* Ոսկեգույն շեշտադրում */
+        }
+
+        .banner__line {
+            width: clamp(60px, 15vw, 90px);
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #fcd34d, transparent);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* ——— Հրավերի բովանդակություն ——— */
+        .invitation {
+            width: 100%;
+            max-width: 720px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 0 0 clamp(16px, 3vw, 20px) clamp(16px, 3vw, 20px);
+            padding: clamp(28px, 6vw, 40px) clamp(24px, 5vw, 40px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+            animation: rise 0.9s ease-out 0.15s both;
+        }
+
+        .invitation__text {
+            margin: 0 0 28px;
+            font-size: clamp(16px, 3.5vw, 19px);
+            color: var(--black);
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .details {
+            display: grid;
+            gap: clamp(12px, 2.5vw, 16px);
+        }
+
+        .detail {
+            padding: clamp(16px, 3.5vw, 20px);
+            background: var(--white-soft);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary); /* Կապույտ գիծ ձախ կողմից */
+            transition: all 0.2s ease;
+        }
+
+        .detail:hover {
+            border-color: #cbd5e1;
+            border-left-color: var(--accent); /* Հովեր անելիս դառնում է ոսկեգույն */
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .detail__label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .detail__value {
+            display: block;
+            font-size: clamp(15px, 3.2vw, 18px);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .footer {
+            margin-top: clamp(28px, 5vw, 36px);
+            padding-top: clamp(20px, 3vw, 24px);
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer__text {
+            margin: 0 0 8px;
+            font-size: clamp(14px, 3vw, 16px);
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .footer__from {
+            margin: 0;
+            font-size: clamp(16px, 3.5vw, 18px);
+            font-weight: 700;
+            color:#1e3a8a
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .details {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .details .detail:last-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="page">
+
+        <header class="banner" role="banner">
+            <div class="banner__inner">
+                <!-- Ավելացված նոր պիտակ դպրոցի/դասարանի համար -->
+                <div class="banner__badge"> ՀՐԱՎԻՐԱՏՈՄՍ</div>
+                <h1 class="banner__title">Ավարտական <span>Երեկո</span></h1>
+                <div class="banner__line" aria-hidden="true"></div>
+            </div>
+        </header>
+
+        <article class="invitation">
+
+            <p class="invitation__text">
+                Սիրով հրավիրում ենք Ձեզ մեր դասարանի ավարտական երեկոյին
+            </p>
+
+            <div class="details">
+                <div class="detail">
+                    <div>
+                        <span class="detail__label">Օր</span>
+                        <span class="detail__value">28 Հունիս, 2026</span>
+                    </div>
+                </div>
+                <div class="detail">
+                    <div>
+                        <span class="detail__label">Ժամ</span>
+                        <span class="detail__value">18:00</span>
+                    </div>
+                </div>
+                <div class="detail">
+                    <div>
+                        <span class="detail__label">Վայր</span>
+                        <span class="detail__value">Հրաշք Այգի ռեստորանային համալիր</span>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <p class="footer__text">Սիրով սպասում ենք</p>
+                <p class="footer__from">— 9-րդ «Ա» դասարան</p>
+            </footer>
+        </article>
+
+    </main>
+
+</body>
+</html>
